@@ -1,9 +1,9 @@
 /* 旅行手帳 service worker: the page shell and libraries are cached so the notebook opens offline.
    Trip data itself comes from the page's own local cache; Supabase API calls are never cached here.
    V and SHELL below are rewritten by build.py — do not edit them by hand. */
-const V = 'tn-e5c2e3dd';
+const V = 'tn-81a59f16';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
-  , './app.css?v=3d21a3c1', './themes.js?v=6b2c63e3', './trip.js?v=12e96a8b', './app.js?v=ccf82197'];
+  , './app.css?v=3d21a3c1', './themes.js?v=6b2c63e3', './trip.js?v=4443b5ea', './app.js?v=ccf82197'];
 const PH = 'tn-ph', PH_MAX = 200;   // 看過的照片最多留 200 張，超過就丟最早看的那張
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });

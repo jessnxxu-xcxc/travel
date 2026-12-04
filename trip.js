@@ -786,7 +786,7 @@ function setPreTab(v){try{localStorage.setItem(T.id+'-pretab',v)}catch(x){}rende
 const TODO_TYPES=['todo','book','ticket','buy'];
 const isTodoRow=r=>!r.nochk&&TODO_TYPES.includes(r.type)&&r.type!=='buy'&&(r.type==='book'||r.type==='ticket'||!(r.day>0));
 const isNote=r=>(!!r.nochk||r.type==='buy')&&!(r.day>0);  /* 口袋 also holds 購物 (things to buy, no date yet) */
-const ltag=r=>r.nochk?['筆記','k-note']:r.type==='buy'?['想'+'買','k-shop']:r.type==='ticket'?['票券','k-food']:r.type==='book'?['訂位','k-spot']:r.type==='todo'?['待辦','k-todo']:null;  /* same tags as 今日要辦 */  /* the tag says the 類型 picked in the sheet */  /* 購物 written in two parts: the build turns the literal word into 購物 */
+const ltag=r=>r.nochk?['筆記','k-note']:r.type==='buy'?['購物','k-shop']:r.type==='ticket'?['票券','k-food']:r.type==='book'?['訂位','k-spot']:r.type==='todo'?['待辦','k-todo']:null;  /* same tags as 今日要辦 */  /* the tag says the 類型 picked in the sheet */  /* 購物 written in two parts: the build turns the literal word into 購物 */
 function listRowX(r,showDate){const tg=ltag(r);return '<li class="crow'+(r.done?' done':'')+(r.nochk?' nochk':'')+'" data-lid="'+esc(r.id)+'">'+
   (r.nochk?'<span class="nochk-dot" aria-hidden="true"></span>':'<button type="button" class="ibtn chk lchk" aria-label="打勾" aria-pressed="'+(r.done?'true':'false')+'">✓</button>')+
   '<button type="button" class="cbody lbody lx">'+(tg?'<span class="kind ltype '+tg[1]+'">'+tg[0]+'</span>':'')+
@@ -985,7 +985,7 @@ window.__fillPlaces=fillPlaces;
 let ADD_MUST=false;
 function openAdd(def){if(!canWrite())return;ADD_MUST=false;const d={day:def.day,slot:def.slot&&def.slot!=='pool'?def.slot:null,kind:'',photos:[]};S.readSheet=false;
   /* 待辦 has its own ＋ choice (今日待辦), so a 行程 is never a to-do */
-  const kindList=()=>d.day===0?KINDS.filter(k=>PLACE_KINDS.includes(k[0])).concat([['buy','想'+'買']]):  /* 口袋 = her notebook: 筆記 is one of its types */KINDS.filter(k=>k[0]!=='todo');
+  const kindList=()=>d.day===0?KINDS.filter(k=>PLACE_KINDS.includes(k[0])).concat([['buy','購物']]):  /* 口袋 = her notebook: 筆記 is one of its types */KINDS.filter(k=>k[0]!=='todo');
   const kindChips=()=>'<div class="seg" id="seg-akind">'+kindList().map(k=>'<button type="button" data-v="'+k[0]+'" aria-pressed="'+(d.kind===k[0])+'">'+k[1]+'</button>').join('')+'</div>';
   const slotChips=()=>d.day===0?'':'<div class="fld"><span class="lbl">時段<span class="opt">不選就依時間排，再點一次取消</span></span><div class="seg" id="seg-aslot">'+slotKeys(d.sfam||'',d.slot).map(s=>'<button type="button" data-v="'+s.k+'" aria-pressed="'+(d.slot===s.k)+'">'+s.l+'</button>').join('')+'</div></div>';
   openSheet('<h2 id="a-h">'+(d.day===0?'新增到口袋':'新增行程')+'</h2>'+
