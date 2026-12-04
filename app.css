@@ -1887,3 +1887,11 @@ body:not([data-pt="pool"]) .col[data-col="0"] .dsec[data-sec="pocket"]{display:n
 /* 「現在」提醒卡：更淡的粉底＋淡色細虛線 */
 .nowcard:not(#q1):not(#q2){background:#FFF5F2!important;border:2px dashed rgba(217,112,92,.45)!important}
 .nowcard:not(#q1) hr,.nowcard:not(#q1) .nnext,.nowcard:not(#q1)>*+*{border-color:rgba(217,112,92,.3)!important}
+
+/* 準備清單：有照片的列，縮圖放左邊、文字在右邊（與其他列一致） */
+.clist .crow .lbody.lx:has(.ithumbs){display:grid!important;grid-template-columns:72px auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:12px;row-gap:2px;align-items:center}
+.clist .crow .lbody.lx:has(.ithumbs)>.ithumbs{grid-column:1;grid-row:1 / span 4;width:72px;height:72px;margin:0!important;padding:0!important;position:relative;flex:none}
+.clist .crow .lbody.lx:has(.ithumbs)>.kind,.clist .crow .lbody.lx:has(.ithumbs)>.ldate{grid-column:2;grid-row:2;justify-self:start}
+.clist .crow .lbody.lx:has(.ithumbs)>.ct{grid-column:2 / -1;grid-row:2;min-width:0}
+.clist .crow .lbody.lx:has(.ithumbs)>.kind~.ct,.clist .crow .lbody.lx:has(.ithumbs)>.ldate~.ct{grid-column:3}
+.clist .crow .lbody.lx:has(.ithumbs)>.cn{grid-column:2 / -1;grid-row:3}
