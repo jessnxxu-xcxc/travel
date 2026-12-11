@@ -985,7 +985,7 @@ window.__fillPlaces=fillPlaces;
 let ADD_MUST=false;
 function openAdd(def){if(!canWrite())return;ADD_MUST=false;const d={day:def.day,slot:def.slot&&def.slot!=='pool'?def.slot:null,kind:'',photos:[]};S.readSheet=false;
   /* 待辦 has its own ＋ choice (今日待辦), so a 行程 is never a to-do */
-  const kindList=()=>d.day===0?KINDS.filter(k=>PLACE_KINDS.includes(k[0])).concat([['buy','購物']]):  /* 口袋 = her notebook: 筆記 is one of its types */KINDS.filter(k=>k[0]!=='todo');
+  const kindList=()=>d.day===0?KINDS.filter(k=>PLACE_KINDS.includes(k[0])&&k[0]!=='shop').concat([['buy','購物']]):  /* 口袋 = her notebook: 筆記 is one of its types */KINDS.filter(k=>k[0]!=='todo');
   const kindChips=()=>'<div class="seg" id="seg-akind">'+kindList().map(k=>'<button type="button" data-v="'+k[0]+'" aria-pressed="'+(d.kind===k[0])+'">'+k[1]+'</button>').join('')+'</div>';
   const slotChips=()=>d.day===0?'':'<div class="fld"><span class="lbl">時段<span class="opt">不選就依時間排，再點一次取消</span></span><div class="seg" id="seg-aslot">'+slotKeys(d.sfam||'',d.slot).map(s=>'<button type="button" data-v="'+s.k+'" aria-pressed="'+(d.slot===s.k)+'">'+s.l+'</button>').join('')+'</div></div>';
   openSheet('<h2 id="a-h">'+(d.day===0?'新增到口袋':'新增行程')+'</h2>'+
